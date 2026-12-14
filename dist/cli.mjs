@@ -30463,7 +30463,7 @@ var StdioServerTransport = class {
 import { homedir } from "node:os";
 import { join, resolve } from "node:path";
 import { mkdir, readFile, readdir, rename, rm, writeFile, lstat } from "node:fs/promises";
-var VERSION = "0.1.2";
+var VERSION = "0.2.0";
 var instancePattern = /^[a-zA-Z0-9][a-zA-Z0-9._-]{0,79}$/;
 var defaultHome = () => resolve(process.env.DSH_HOME || join(homedir(), ".dsh"));
 var connectionDirectory = (home) => join(home, "storages", "codex-dsh", "connections");

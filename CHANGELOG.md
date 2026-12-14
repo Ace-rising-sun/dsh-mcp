@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.2.0 — 2026-12-14
+
+- Install only the dsh plugin; Codex connects directly using native authenticated HTTP MCP.
+- Replace the Codex plugin installer with configuration backup, version-checked native config editing, real tool discovery and connection verification. Existing settings and comments are retained; failed verification restores only the changed MCP entry.
+- Migrate the old Codex-side plugin after native verification succeeds, preserving unrelated plugins and existing version files. Running dsh 0.1.0 servers remain compatible without a restart.
+- Remove Codex plugin manifests from the package. Retain the optional stdio adapter for clients that require it.
+- Verify native installation, legacy migration, rollback and interrupted writes against the actual Codex App Server. Native dsh integration now exercises the direct HTTP path.
+
 ## 0.1.2 — 2026-12-14
 
 - Declare `type: stdio` in portable/compatibility MCP entries and installer-generated configuration, fixing installed-plugin discovery in current Codex clients.

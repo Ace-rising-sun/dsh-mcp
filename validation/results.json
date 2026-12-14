@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "verifiedAt": "2026-12-14T07:28:58.174Z",
+  "verifiedAt": "2026-12-14T08:53:19.085Z",
   "mode": "isolated-real-dsh-services-deterministic-model",
   "checks": [
     {
@@ -30,7 +30,8 @@
     },
     {
       "name": "schedule.create-catalog-view-timezone",
-      "status": "PASS"
+      "status": "PASS",
+      "taskId": "schedule-c71cd173-b54e-4b07-9d94-c78da90ea1f1"
     },
     {
       "name": "schedule.manual-run-history-session-link",
@@ -57,16 +58,6 @@
       "status": "PASS"
     },
     {
-      "name": "real-history.snapshot-replay-and-surface-validation",
-      "status": "PASS",
-      "eventCount": 4202
-    },
-    {
-      "name": "real-history.snapshot-replay-and-surface-validation",
-      "status": "PASS",
-      "eventCount": 4186
-    },
-    {
       "name": "mcp.unauthenticated-request-rejected",
       "status": "PASS"
     },
@@ -84,11 +75,11 @@
       "status": "PASS"
     },
     {
-      "name": "codex.app-server-initialize",
+      "name": "codex.native-http-config-registration",
       "status": "PASS"
     },
     {
-      "name": "codex.bundled-stdio-tool-discovery",
+      "name": "codex.native-http-tool-discovery",
       "status": "PASS"
     },
     {
@@ -140,12 +131,6 @@
       "status": "PASS"
     }
   ],
-  "runtime": {
-    "dsh": "0.3.0-rc.1",
-    "codex": "0.174.0-alpha.17",
-    "mcpSdk": "1.32.2",
-    "zod": "4.6.7"
-  },
-  "passed": 33,
-  "failed": 0
+  "productVersion": "0.2.0",
+  "transport": "native-streamable-http"
 }

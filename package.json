@@ -1,6 +1,6 @@
 {
   "name": "codex-dsh",
-  "version": "0.1.2",
+  "version": "0.2.0",
   "description": "Let Codex inspect and follow up existing DeepSeek Harness sessions and scheduled tasks through a local MCP bridge.",
   "type": "module",
   "license": "MIT",
@@ -39,15 +39,9 @@
     "README.md",
     "LICENSE",
     "THIRD_PARTY_NOTICES.md",
-    "plugin.json",
-    "mcp.json",
-    ".codex-plugin/",
-    ".mcp.json",
-    "assets/",
     "README.zh-CN.md",
     "install.mjs",
-    "install.sh",
-    ".agents/"
+    "install.sh"
   ],
   "scripts": {
     "build": "node scripts/build.mjs",

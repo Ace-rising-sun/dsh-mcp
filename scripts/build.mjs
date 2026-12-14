@@ -3,7 +3,7 @@ import { mkdir, writeFile, readFile, readdir } from 'node:fs/promises';
 import { dirname, join, resolve } from 'node:path';
 const packages=new Map();
 await mkdir('dist', { recursive: true });
-for (const [source, target] of [['src/plugin.mjs','host'],['src/cli.mjs','cli']]) {
+for (const [source, target] of [['src/plugin.mjs','host'],['src/cli.mjs','cli'],['src/install.mjs','install']]) {
   const result=await build({ metafile:true, entryPoints:[source], outfile:`dist/${target}.mjs`, bundle:true, platform:'node', format:'esm', target:'node22.19',
     banner:{js:"import { createRequire as __bundleCreateRequire } from 'node:module'; const require = __bundleCreateRequire(import.meta.url);"},
     legalComments:'eof', logLevel:'warning' });

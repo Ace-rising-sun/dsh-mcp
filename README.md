@@ -7,10 +7,10 @@ Let Codex inspect and follow up **existing DeepSeek Harness (dsh) sessions and s
 No messaging bot, external account, or cloud service is required. The same tools work from Codex Desktop, CLI, or another MCP client. A messaging integration that uses your local Codex can use them too.
 
 ```text
-Codex → local stdio adapter → authenticated loopback MCP → dsh native services
+Codex native MCP client → authenticated loopback HTTP MCP → dsh native services
 ```
 
-The MCP server runs **inside dsh**. The small Codex-side adapter discovers its private connection file and forwards tools; it contains no separate agent or task scheduler.
+Install **one plugin, in dsh**. Codex connects using its built-in MCP client; no Codex plugin, marketplace, proxy process or separate task scheduler is needed.
 
 ## Requirements
 
@@ -24,12 +24,12 @@ Download and extract the source archive from [Releases](https://github.com/Ace-r
 
 ### 1. Enable the dsh plugin
 
-In dsh's **Plugins** page, install the extracted project directory or the release's `codex-dsh-0.1.2.tgz` and select the bundle. If dsh reports that a restart is required, finish existing work before restarting.
+In dsh's **Plugins** page, install the extracted project directory or the release's `codex-dsh-0.2.0.tgz` and select the bundle. If dsh reports that a restart is required, finish existing work before restarting.
 
 For a Web profile, the official CLI is also available:
 
 ```sh
-dsh plugin --profile web add /path/to/codex-dsh-0.1.2.tgz
+dsh plugin --profile web add /path/to/codex-dsh-0.2.0.tgz
 ```
 
 The desktop-owned profile is managed through the desktop plugin manager; do not edit the signed app or run a replacement desktop Host.
@@ -42,26 +42,25 @@ From the extracted project:
 node install.mjs
 ```
 
-This installs a versioned, self-contained local Codex plugin. Reload Codex after installation. The installer preserves unrelated plugin registrations and does not restart bots or dsh. On Windows, if your terminal exposes only `codex.cmd`, set `CODEX_EXECUTABLE` to the Codex executable before running the installer.
+The installer reads the running dsh instance's private connection file, backs up existing Codex configuration, and uses Codex's own configuration API to register its HTTP URL and authentication. It verifies all nine tools and a real `dsh_info` call before reporting success. Existing configuration and comments are preserved; the token is never printed. Reload Codex to refresh existing chats. dsh and bot processes are not restarted.
 
-Alternatively, register just the MCP adapter:
+Upgrading from 0.1.x also removes the old **Codex-side** plugin registration after native HTTP verification succeeds. Existing versioned files are retained. The running 0.1.0 dsh plugin is compatible, so this migration does not require restarting dsh.
 
-```sh
-codex mcp add codex-dsh -- node /absolute/path/to/codex-dsh/dist/cli.mjs serve
-```
+On Windows, if your terminal exposes only `codex.cmd`, set `CODEX_EXECUTABLE` to the native Codex executable before running the installer. A current Codex CLI with App Server configuration APIs is required (CI baseline: 0.170.0).
 
-Use one registration method. Check the live connection with:
+Check the live dsh connection independently with:
 
 ```sh
 node dist/cli.mjs status
 ```
 
-No token needs to be pasted into Codex configuration. Custom homes and multiple instances are explicit:
+No token needs to be copied manually. Custom dsh homes and multiple instances are explicit; `CODEX_HOME` selects the target Codex configuration:
 
 ```sh
-node dist/cli.mjs status --home /path/to/dsh-home --instance web
-codex mcp add codex-dsh -- node /absolute/path/to/dist/cli.mjs serve --home /path/to/dsh-home --instance web
+node install.mjs --home /path/to/dsh-home --instance web
 ```
+
+For other MCP clients, use the descriptor's loopback URL and bearer token as a standard Streamable HTTP connection. The optional `node dist/cli.mjs serve` adapter remains available for clients that only support stdio; it is not installed by the default setup.
 
 ## Use
 
@@ -99,15 +98,15 @@ The bundle's row is `codex-dsh`. Its optional config is:
     maxSessions: 32
 ```
 
-`instance` defaults to the profile name. Use unique names and ports when running multiple instances; `port: 0` chooses a free port, discovered through the private descriptor. `allowWrites: false` rejects sends and cancellations at the server. Scheduled task editing, approval answers and proactive notifications are outside this release.
+`instance` defaults to the profile name. Use unique names and fixed ports when running multiple instances. `port: 0` chooses a free port; rerun `node install.mjs` after a port change so the native MCP URL is updated. `allowWrites: false` rejects sends and cancellations at the server. Scheduled task editing, approval answers and proactive notifications are outside this release.
 
 ## Privacy and failure handling
 
-The server binds only `127.0.0.1`, checks Host/Origin, and requires an independently generated bearer token. It stores the token through dsh's credential service and publishes a private descriptor under `<DSH_HOME>/storages/codex-dsh/connections/`. Files remain local; the default credential store is not an encrypted vault. Protect your OS account and dsh home.
+The server binds only `127.0.0.1`, checks Host/Origin, and requires an independently generated bearer token. It stores the token through dsh's credential service and publishes a private descriptor under `<DSH_HOME>/storages/codex-dsh/connections/`. Setup also stores that token in the local Codex `config.toml`; existing configurations are backed up under `<CODEX_HOME>/backups/`. These files are private (mode 0600 on macOS/Linux), not encrypted vaults. Protect your OS account and configuration backups; do not share them.
 
 Any holder of that token can read this instance's history and use the enabled write tools. The default is owner-level instance access, not separate per-chat authorization. Tools expose the selected instance's data to the calling Codex/model according to that client's normal configuration.
 
-Writes are never automatically retried. If delivery becomes uncertain, retain `requestId`, reconnect and inspect `dsh_receipt`/`dsh_state`. Receipt absence in one observation does not prove a concurrent request can never arrive. Plugin shutdown closes its listener and removes only its own current descriptor. dsh's existing approval and filesystem policy remain in effect.
+Do not automatically retry writes. If delivery becomes uncertain, retain `requestId`, reconnect and inspect `dsh_receipt`/`dsh_state`. Receipt absence in one observation does not prove a concurrent request can never arrive. Plugin shutdown closes its listener and removes only its own current descriptor. dsh's existing approval and filesystem policy remain in effect.
 
 ## Development and validation
 
@@ -127,5 +126,3 @@ npm run validate:isolated -- --app "$DSH_APP_PATH" --codex "$CODEX_EXECUTABLE"
 This native validation entry currently targets macOS. `--with-snapshots` explicitly opts into copying the latest two local session logs to the private test directory and reading them without activation. Diagnostic paths printed by the runner are private; do not publish their logs or connection files.
 
 See [validation evidence and limitations](docs/feasibility.md). MIT; bundled dependency notices are in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
-
-The 0.1.2 Codex adapter also works with an already-running 0.1.0 dsh server; no dsh restart is required for this manifest fix.

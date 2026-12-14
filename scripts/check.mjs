@@ -2,11 +2,9 @@ import assert from 'node:assert/strict';
 import { readFile, readdir } from 'node:fs/promises';
 import { join } from 'node:path';
 const pkg=JSON.parse(await readFile('package.json','utf8'));
-for(const path of ['plugin.json','.codex-plugin/plugin.json']){
- const data=JSON.parse(await readFile(path,'utf8'));assert.equal(data.name,pkg.name);assert.equal(data.version,pkg.version);
- const face=data.interface??data.extensions?.['com.openai']?.interface;assert(face.shortDescription.length<=30);
-}
-for(const path of ['.mcp.json','mcp.json']){const d=JSON.parse(await readFile(path,'utf8'));assert.equal(d.mcpServers['codex-dsh'].type,'stdio');assert(d.mcpServers['codex-dsh'].args.includes('${PLUGIN_ROOT}/dist/cli.mjs'));}
+const connection=await readFile('src/connection.mjs','utf8');assert(connection.includes("VERSION = '"+pkg.version+"'"));
+assert(!pkg.files.some(path=>['plugin.json','mcp.json','.codex-plugin/','.mcp.json','.agents/'].includes(path)),'Do not ship a Codex plugin.');
+assert(pkg.files.includes('install.mjs'));assert(pkg.files.includes('dist/'));
 async function walk(dir){for(const e of await readdir(dir,{withFileTypes:true})){
  if(['node_modules','.git'].includes(e.name))continue;const path=join(dir,e.name);
  if(e.isDirectory())await walk(path);else{
@@ -18,4 +16,4 @@ async function walk(dir){for(const e of await readdir(dir,{withFileTypes:true}))
   }
  }
 }}
-await walk('.');console.log('Manifest, public-source and independence checks passed.');
+await walk('.');console.log('Package, public-source and independence checks passed.');
