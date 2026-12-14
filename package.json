@@ -1,0 +1,63 @@
+{
+  "name": "codex-dsh",
+  "version": "0.1.0",
+  "description": "Let Codex inspect and follow up existing DeepSeek Harness sessions and scheduled tasks through a local MCP bridge.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Ace",
+  "engines": {
+    "node": ">=22.19.0",
+    "dsh": "0.3.0-rc.1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Ace-rising-sun/codex-dsh.git"
+  },
+  "homepage": "https://github.com/Ace-rising-sun/codex-dsh#readme",
+  "keywords": [
+    "codex",
+    "deepseek",
+    "dsh",
+    "mcp",
+    "dsh-plugin"
+  ],
+  "exports": {
+    ".": "./dist/host.mjs",
+    "./package.json": "./package.json"
+  },
+  "bin": {
+    "codex-dsh": "./dist/cli.mjs"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "files": [
+    "dist/",
+    "cordis.patch.yml",
+    "README.md",
+    "LICENSE",
+    "THIRD_PARTY_NOTICES.md",
+    "plugin.json",
+    "mcp.json",
+    ".codex-plugin/",
+    ".mcp.json",
+    "assets/",
+    "README.zh-CN.md",
+    "install.mjs",
+    "install.sh",
+    ".agents/"
+  ],
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node --test test/*.test.mjs",
+    "check": "node scripts/check.mjs",
+    "validate:isolated": "node validation/run.mjs"
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/sdk": "1.32.2",
+    "zod": "4.6.7",
+    "esbuild": "0.27.4"
+  }
+}

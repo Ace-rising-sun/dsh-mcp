@@ -1,0 +1,20 @@
+{
+  "name": "codex-dsh-local",
+  "interface": {
+    "displayName": "Codex DSH"
+  },
+  "plugins": [
+    {
+      "name": "codex-dsh",
+      "source": {
+        "source": "local",
+        "path": "."
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

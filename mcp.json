@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "codex-dsh": {
+      "command": "node",
+      "args": [
+        "${PLUGIN_ROOT}/dist/cli.mjs",
+        "serve"
+      ]
+    }
+  },
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json"
+}

@@ -1,0 +1,151 @@
+{
+  "schemaVersion": 1,
+  "verifiedAt": "2026-12-14T07:28:58.174Z",
+  "mode": "isolated-real-dsh-services-deterministic-model",
+  "checks": [
+    {
+      "name": "session.create-list-rename",
+      "status": "PASS",
+      "sessionId": "codex-dsh-feasibility-main"
+    },
+    {
+      "name": "session.passive-state",
+      "status": "PASS"
+    },
+    {
+      "name": "message.send-and-completion",
+      "status": "PASS"
+    },
+    {
+      "name": "message.concurrent-request-id-deduplication",
+      "status": "PASS"
+    },
+    {
+      "name": "session.running-state",
+      "status": "PASS"
+    },
+    {
+      "name": "session.cancel-and-idle",
+      "status": "PASS"
+    },
+    {
+      "name": "schedule.create-catalog-view-timezone",
+      "status": "PASS"
+    },
+    {
+      "name": "schedule.manual-run-history-session-link",
+      "status": "PASS"
+    },
+    {
+      "name": "schedule.delivered-instruction-in-session",
+      "status": "PASS"
+    },
+    {
+      "name": "schedule.pause",
+      "status": "PASS"
+    },
+    {
+      "name": "schedule.real-timer-auto-delivery",
+      "status": "PASS"
+    },
+    {
+      "name": "schedule.new_once-target-and-history-link",
+      "status": "PASS"
+    },
+    {
+      "name": "schedule.new-target-and-history-link",
+      "status": "PASS"
+    },
+    {
+      "name": "real-history.snapshot-replay-and-surface-validation",
+      "status": "PASS",
+      "eventCount": 4202
+    },
+    {
+      "name": "real-history.snapshot-replay-and-surface-validation",
+      "status": "PASS",
+      "eventCount": 4186
+    },
+    {
+      "name": "mcp.unauthenticated-request-rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "mcp.plugin-load-auth-handshake-tool-discovery",
+      "status": "PASS",
+      "toolCount": 9
+    },
+    {
+      "name": "mcp.real-dsh-session-query",
+      "status": "PASS"
+    },
+    {
+      "name": "mcp.schedule-history-query",
+      "status": "PASS"
+    },
+    {
+      "name": "codex.app-server-initialize",
+      "status": "PASS"
+    },
+    {
+      "name": "codex.bundled-stdio-tool-discovery",
+      "status": "PASS"
+    },
+    {
+      "name": "codex.existing-session-query",
+      "status": "PASS"
+    },
+    {
+      "name": "codex.schedule-query",
+      "status": "PASS"
+    },
+    {
+      "name": "codex.send-receipt",
+      "status": "PASS"
+    },
+    {
+      "name": "codex.message-readback",
+      "status": "PASS"
+    },
+    {
+      "name": "codex.request-reconciliation",
+      "status": "PASS"
+    },
+    {
+      "name": "restart.cold-session-passive-state",
+      "status": "PASS"
+    },
+    {
+      "name": "restart.message-history-persisted",
+      "status": "PASS"
+    },
+    {
+      "name": "restart.history-read-does-not-activate-agent",
+      "status": "PASS"
+    },
+    {
+      "name": "restart.schedule-catalog-persisted",
+      "status": "PASS"
+    },
+    {
+      "name": "restart.schedule-history-and-pause-persisted",
+      "status": "PASS"
+    },
+    {
+      "name": "restart.one-shot-timer-not-redelivered",
+      "status": "PASS"
+    },
+    {
+      "name": "restart.mcp-credential-persisted",
+      "status": "PASS"
+    }
+  ],
+  "runtime": {
+    "dsh": "0.3.0-rc.1",
+    "codex": "0.174.0-alpha.17",
+    "mcpSdk": "1.32.2",
+    "zod": "4.6.7"
+  },
+  "passed": 33,
+  "failed": 0
+}

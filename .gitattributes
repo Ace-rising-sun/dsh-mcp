@@ -1,0 +1,8 @@
+* text=auto
+*.mjs text eol=lf
+*.json text eol=lf
+*.md text eol=lf
+*.yml text eol=lf
+*.sh text eol=lf
+# Bundled dependencies contain significant trailing spaces inside SSE template strings.
+dist/*.mjs -whitespace
