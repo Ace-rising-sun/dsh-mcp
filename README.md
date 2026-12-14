@@ -24,12 +24,12 @@ Download and extract the source archive from [Releases](https://github.com/Ace-r
 
 ### 1. Enable the dsh plugin
 
-In dsh's **Plugins** page, install the extracted project directory or the release's `codex-dsh-0.1.0.tgz` and select the bundle. If dsh reports that a restart is required, finish existing work before restarting.
+In dsh's **Plugins** page, install the extracted project directory or the release's `codex-dsh-0.1.2.tgz` and select the bundle. If dsh reports that a restart is required, finish existing work before restarting.
 
 For a Web profile, the official CLI is also available:
 
 ```sh
-dsh plugin --profile web add /path/to/codex-dsh-0.1.0.tgz
+dsh plugin --profile web add /path/to/codex-dsh-0.1.2.tgz
 ```
 
 The desktop-owned profile is managed through the desktop plugin manager; do not edit the signed app or run a replacement desktop Host.
@@ -127,3 +127,5 @@ npm run validate:isolated -- --app "$DSH_APP_PATH" --codex "$CODEX_EXECUTABLE"
 This native validation entry currently targets macOS. `--with-snapshots` explicitly opts into copying the latest two local session logs to the private test directory and reading them without activation. Diagnostic paths printed by the runner are private; do not publish their logs or connection files.
 
 See [validation evidence and limitations](docs/feasibility.md). MIT; bundled dependency notices are in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+
+The 0.1.2 Codex adapter also works with an already-running 0.1.0 dsh server; no dsh restart is required for this manifest fix.

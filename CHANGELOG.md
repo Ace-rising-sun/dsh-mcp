@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.2 — 2026-12-14
+
+- Declare `type: stdio` in portable/compatibility MCP entries and installer-generated configuration, fixing installed-plugin discovery in current Codex clients.
+- Add an actual installed-plugin loader regression test; a successful registration alone is not a tool-discovery check.
+- The dsh server protocol is unchanged; the corrected Codex adapter can connect to a running 0.1.0 dsh server without restarting it.
+
 ## 0.1.0 — 2026-12-14
 
 - Independent dsh-hosted MCP server for existing sessions and scheduled-task inspection.

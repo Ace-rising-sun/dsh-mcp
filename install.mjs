@@ -17,7 +17,7 @@ await mkdir(parent,{recursive:true});const staged=await mkdtemp(join(parent,'.st
 try{
  for(const name of ['.agents','.codex-plugin','.mcp.json','plugin.json','mcp.json','dist','LICENSE','THIRD_PARTY_NOTICES.md'])await cp(join(root,name),join(staged,name),{recursive:true});
  // Resolve launch paths at installation time for clients that do not expand PLUGIN_ROOT.
- for(const file of ['.mcp.json','mcp.json']){const {writeFile}=await import('node:fs/promises');const json=JSON.parse(await readFile(join(staged,file),'utf8'));json.mcpServers['codex-dsh']={command:process.execPath,args:[join(target,'dist','cli.mjs'),'serve']};await writeFile(join(staged,file),JSON.stringify(json,null,2)+'\n');}
+ for(const file of ['.mcp.json']){const {writeFile}=await import('node:fs/promises');const json=JSON.parse(await readFile(join(staged,file),'utf8'));json.mcpServers['codex-dsh']={type:'stdio',command:process.execPath,args:[join(target,'dist','cli.mjs'),'serve']};await writeFile(join(staged,file),JSON.stringify(json,null,2)+'\n');}
  const exists=await stat(target).catch(e=>{if(e.code!=='ENOENT')throw e;return null;});
  if(exists){if(!exists.isDirectory()||!await sameTree(staged,target))throw Error('Different files already exist for this version. They have been preserved.');}
  else await rename(staged,target);

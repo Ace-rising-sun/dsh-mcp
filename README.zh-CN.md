@@ -11,7 +11,7 @@ MCP 服务端运行在 dsh 内部，复用原生会话和调度服务；Codex �
 首版验证和声明支持 **dsh 0.3.0-rc.1**，需要 **Node.js 22.19+**。Codex 和 dsh 由同一系统用户运行。
 
 1. 从 [Releases](https://github.com/Ace-rising-sun/codex-dsh/releases) 下载源码压缩包并解压。运行产物已包含在包内，无需构建。
-2. 在 dsh「插件」页面安装解压目录或 Release 的 `.tgz`，选中启用。需要重启时，先结束现有工作。Web 版也可用 `dsh plugin --profile web add /path/to/codex-dsh-0.1.0.tgz`。
+2. 在 dsh「插件」页面安装解压目录或 Release 的 `.tgz`，选中启用。需要重启时，先结束现有工作。Web 版也可用 `dsh plugin --profile web add /path/to/codex-dsh-0.1.2.tgz`。
 3. 在解压目录运行 `node install.mjs`，安装 Codex 本地插件，再重载 Codex。安装器不重启 dsh 或已有机器人，不改其他项目。
 4. 运行 `node dist/cli.mjs status` 检查实时连接。Windows 若 PATH 只有 `codex.cmd`，先将 `CODEX_EXECUTABLE` 指向原生 Codex 可执行文件。
 
@@ -50,3 +50,5 @@ npm run check
 ```
 
 原生集成验证使用安装应用内的真实 dsh 代码、独立数据目录及固定模型响应，不执行真实治理任务。详见[验证报告](docs/feasibility.md)。源码采用 MIT，第三方许可见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
+
+The 0.1.2 Codex adapter also works with an already-running 0.1.0 dsh server; no dsh restart is required for this manifest fix.

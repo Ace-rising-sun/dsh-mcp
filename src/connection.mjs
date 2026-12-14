@@ -3,7 +3,7 @@ import { join, resolve } from 'node:path';
 import { mkdir, readFile, readdir, rename, rm, writeFile, lstat } from 'node:fs/promises';
 import { randomUUID } from 'node:crypto';
 
-export const VERSION = '0.1.0';
+export const VERSION = '0.1.2';
 export const instancePattern = /^[a-zA-Z0-9][a-zA-Z0-9._-]{0,79}$/;
 export const defaultHome = () => resolve(process.env.DSH_HOME || join(homedir(), '.dsh'));
 export const connectionDirectory = home => join(home, 'storages', 'codex-dsh', 'connections');

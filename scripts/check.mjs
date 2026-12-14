@@ -6,7 +6,7 @@ for(const path of ['plugin.json','.codex-plugin/plugin.json']){
  const data=JSON.parse(await readFile(path,'utf8'));assert.equal(data.name,pkg.name);assert.equal(data.version,pkg.version);
  const face=data.interface??data.extensions?.['com.openai']?.interface;assert(face.shortDescription.length<=30);
 }
-for(const path of ['.mcp.json','mcp.json']){const d=JSON.parse(await readFile(path,'utf8'));assert(d.mcpServers['codex-dsh'].args.includes('${PLUGIN_ROOT}/dist/cli.mjs'));}
+for(const path of ['.mcp.json','mcp.json']){const d=JSON.parse(await readFile(path,'utf8'));assert.equal(d.mcpServers['codex-dsh'].type,'stdio');assert(d.mcpServers['codex-dsh'].args.includes('${PLUGIN_ROOT}/dist/cli.mjs'));}
 async function walk(dir){for(const e of await readdir(dir,{withFileTypes:true})){
  if(['node_modules','.git'].includes(e.name))continue;const path=join(dir,e.name);
  if(e.isDirectory())await walk(path);else{

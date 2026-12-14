@@ -1,6 +1,6 @@
 {
   "name": "codex-dsh",
-  "version": "0.1.0",
+  "version": "0.1.2",
   "description": "Inspect and follow up local DeepSeek Harness sessions and scheduled tasks from Codex.",
   "author": {
     "name": "Ace"
