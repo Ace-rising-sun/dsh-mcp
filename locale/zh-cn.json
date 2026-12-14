@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "DSH MCP",
+    "description": "通过 MCP 查询和跟进本机 DeepSeek Harness 会话与定时任务，支持 Codex 等 MCP 客户端。"
+  }
+}

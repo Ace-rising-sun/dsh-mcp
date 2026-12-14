@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.2.1 — 2026-12-14
+
+- Rename the project to DSH MCP and its GitHub repository to `Ace-rising-sun/dsh-mcp`, reflecting the standard MCP server's support for multiple clients.
+- Make installation from the repository URL the primary documented dsh installation path; prebuilt bundles are committed and included in the package.
+- Display DSH MCP in dsh's plugin manager using native English/Chinese metadata. Keep existing package/plugin IDs, credentials and client configuration compatible, so reinstalling upgrades the same plugin.
+- Add the `dsh-mcp` CLI name while retaining the existing `codex-dsh` alias. Runtime behavior and the nine MCP tools are unchanged.
+
 ## 0.2.0 — 2026-12-14
 
 - Install only the dsh plugin; Codex connects directly using native authenticated HTTP MCP.

@@ -3,7 +3,7 @@ import { join, resolve } from 'node:path';
 import { mkdir, readFile, readdir, rename, rm, writeFile, lstat } from 'node:fs/promises';
 import { randomUUID } from 'node:crypto';
 
-export const VERSION = '0.2.0';
+export const VERSION = '0.2.1';
 export const instancePattern = /^[a-zA-Z0-9][a-zA-Z0-9._-]{0,79}$/;
 export const defaultHome = () => resolve(process.env.DSH_HOME || join(homedir(), '.dsh'));
 export const connectionDirectory = home => join(home, 'storages', 'codex-dsh', 'connections');
@@ -24,7 +24,7 @@ export async function readConnection({ home = defaultHome(), instance } = {}) {
   try { names = (await readdir(dir)).filter(name => name.endsWith('.json')); }
   catch (error) { if (error.code !== 'ENOENT') throw error; names = []; }
   if (instance) names = names.filter(name => name === instance + '.json');
-  if (!names.length) throw new Error('No dsh connection found. Enable the codex-dsh plugin in dsh first.');
+  if (!names.length) throw new Error('No dsh connection found. Enable the DSH MCP plugin in dsh first.');
   if (names.length !== 1) throw new Error('Multiple dsh instances found. Select one with --instance.');
   const file = join(dir, names[0]);
   const stat = await lstat(file);

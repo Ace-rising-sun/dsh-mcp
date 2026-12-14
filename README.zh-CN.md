@@ -1,19 +1,23 @@
-# Codex DSH
+# DSH MCP
 
 [English](README.md)
 
-让 Codex 查询和跟进本机 DeepSeek Harness（dsh）的**已有会话与定时任务**。独立工具，不依赖任何聊天机器人或其他个人项目。
+为 MCP 客户端提供本机 DeepSeek Harness（dsh）的**已有会话与定时任务**查询和跟进能力。独立工具，不依赖任何聊天机器人或其他个人项目。
 
-**只安装一个 dsh 插件，Codex 使用原生 MCP 客户端直接连接。** MCP 服务端运行在 dsh 内部，复用原生会话和调度服务；不需要 Codex 插件、插件市场或常驻转发程序。桌面、CLI，以及使用本机 Codex 的其他入口可以共用。
+**只安装一个 dsh 插件，客户端使用原生 MCP 直接连接。** MCP 服务端运行在 dsh 内部，采用标准 HTTP MCP 和独立令牌，复用原生会话和调度服务；不需要 Codex 插件、插件市场或常驻转发程序。已实测 Codex 和标准 MCP SDK；Claude Code 可按 HTTP MCP 配置接入，尚未进行本项目实机验收。自动配置脚本目前面向 Codex。
+
+项目原名 Codex DSH。为兼容现有安装，包名、插件技术 ID、凭据命名空间及已有 Codex MCP 配置项沿用 `codex-dsh`；插件界面展示为 **DSH MCP**。重装新版会升级现有插件。
 
 ## 安装
 
 首版验证和声明支持 **dsh 0.3.0-rc.1**，需要 **Node.js 22.19+**。Codex 和 dsh 由同一系统用户运行。
 
-1. 从 [Releases](https://github.com/Ace-rising-sun/codex-dsh/releases) 下载源码压缩包并解压。运行产物已包含在包内，无需构建。
-2. 在 dsh「插件」页面安装解压目录或 Release 的 `.tgz`，选中启用。需要重启时，先结束现有工作。Web 版也可用 `dsh plugin --profile web add /path/to/codex-dsh-0.2.0.tgz`。
+1. 在 dsh「插件 → 添加插件」中粘贴 `https://github.com/Ace-rising-sun/dsh-mcp`，安装后启用 **DSH MCP**。仓库已包含运行产物，无需本地构建。升级已有第三方插件时，按 dsh 提示先卸载旧版；如提示需要重启，先结束现有工作。
+2. 需要接入 Codex 时，从 [Releases](https://github.com/Ace-rising-sun/dsh-mcp/releases) 下载源码压缩包并解压。
 3. 在解压目录运行 `node install.mjs`，注册 Codex 原生 HTTP MCP，再重载 Codex。安装器自动读取本机连接资料，通过 Codex 自带的配置接口保留其他配置和注释，写入前生成私有备份；只有发现 9 个工具并读到真实 `dsh_info` 后才报告成功。不会重启 dsh 或已有机器人，不改其他项目。
 4. 运行 `node dist/cli.mjs status` 检查实时连接。Windows 若 PATH 只有 `codex.cmd`，先将 `CODEX_EXECUTABLE` 指向原生 Codex 可执行文件。
+
+离线安装可使用 Release 的 `dsh-mcp-0.2.1.tgz` 或解压目录。Web profile 可用 `dsh plugin --profile web add https://github.com/Ace-rising-sun/dsh-mcp`。
 
 自定义 dsh 数据目录或多个实例时，明确选择目标：
 

@@ -27080,7 +27080,7 @@ import { homedir } from "node:os";
 import { join, resolve } from "node:path";
 import { mkdir, readFile, readdir, rename, rm, writeFile, lstat } from "node:fs/promises";
 import { randomUUID } from "node:crypto";
-var VERSION = "0.2.0";
+var VERSION = "0.2.1";
 var instancePattern = /^[a-zA-Z0-9][a-zA-Z0-9._-]{0,79}$/;
 var defaultHome = () => resolve(process.env.DSH_HOME || join(homedir(), ".dsh"));
 var connectionDirectory = (home) => join(home, "storages", "codex-dsh", "connections");
@@ -39167,7 +39167,7 @@ async function apply(ctx, config2 = {}) {
       await unpublish();
     }
   });
-  ctx.logger.info(`codex-dsh ${VERSION}: instance ${options.instance} ready (${options.allowWrites ? "read/write" : "read-only"}).`);
+  ctx.logger.info(`DSH MCP ${VERSION}: instance ${options.instance} ready (${options.allowWrites ? "read/write" : "read-only"}).`);
 }
 export {
   apply,

@@ -1,7 +1,7 @@
 {
   "name": "codex-dsh",
-  "version": "0.2.0",
-  "description": "Let Codex inspect and follow up existing DeepSeek Harness sessions and scheduled tasks through a local MCP bridge.",
+  "version": "0.2.1",
+  "description": "MCP server for DeepSeek Harness sessions and scheduled tasks.",
   "type": "module",
   "license": "MIT",
   "author": "Ace",
@@ -11,21 +11,25 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/Ace-rising-sun/codex-dsh.git"
+    "url": "git+https://github.com/Ace-rising-sun/dsh-mcp.git"
   },
-  "homepage": "https://github.com/Ace-rising-sun/codex-dsh#readme",
+  "homepage": "https://github.com/Ace-rising-sun/dsh-mcp#readme",
   "keywords": [
-    "codex",
     "deepseek",
+    "deepseek-harness",
     "dsh",
     "mcp",
-    "dsh-plugin"
+    "dsh-plugin",
+    "codex",
+    "claude-code"
   ],
   "exports": {
     ".": "./dist/host.mjs",
-    "./package.json": "./package.json"
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json"
   },
   "bin": {
+    "dsh-mcp": "./dist/cli.mjs",
     "codex-dsh": "./dist/cli.mjs"
   },
   "dsh": {
@@ -41,7 +45,8 @@
     "THIRD_PARTY_NOTICES.md",
     "README.zh-CN.md",
     "install.mjs",
-    "install.sh"
+    "install.sh",
+    "locale/"
   ],
   "scripts": {
     "build": "node scripts/build.mjs",

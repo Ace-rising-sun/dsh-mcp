@@ -1,16 +1,18 @@
-# Codex DSH
+# DSH MCP
 
 [简体中文](README.zh-CN.md)
 
-Let Codex inspect and follow up **existing DeepSeek Harness (dsh) sessions and scheduled tasks** on your computer.
+MCP server for **DeepSeek Harness (dsh) sessions and scheduled tasks**. Let MCP clients inspect and follow up existing work on your computer.
 
-No messaging bot, external account, or cloud service is required. The same tools work from Codex Desktop, CLI, or another MCP client. A messaging integration that uses your local Codex can use them too.
+No messaging bot, external account, or cloud service is required by this server. The server uses standard authenticated Streamable HTTP MCP; Codex and the MCP SDK have been tested. Claude Code can use its HTTP MCP configuration, but has not yet been tested against this project. The automatic configuration script currently targets Codex.
 
 ```text
-Codex native MCP client → authenticated loopback HTTP MCP → dsh native services
+MCP client → authenticated loopback HTTP MCP → dsh native services
 ```
 
-Install **one plugin, in dsh**. Codex connects using its built-in MCP client; no Codex plugin, marketplace, proxy process or separate task scheduler is needed.
+Install **one plugin, in dsh**. Clients connect using their built-in MCP support; no Codex plugin, marketplace, proxy process or separate task scheduler is needed.
+
+Previously named Codex DSH. The package/bundle ID, credential namespace and existing Codex MCP entry remain `codex-dsh` for upgrade compatibility; the displayed plugin title is **DSH MCP**. Reinstalling the current bundle upgrades the existing plugin.
 
 ## Requirements
 
@@ -20,23 +22,29 @@ Install **one plugin, in dsh**. Codex connects using its built-in MCP client; no
 
 ## Install
 
-Download and extract the source archive from [Releases](https://github.com/Ace-rising-sun/codex-dsh/releases). Generated runtime bundles are included; there are no install-time build scripts.
+The repository includes prebuilt runtime bundles. Installing the dsh plugin from GitHub does not require a local build.
 
 ### 1. Enable the dsh plugin
 
-In dsh's **Plugins** page, install the extracted project directory or the release's `codex-dsh-0.2.0.tgz` and select the bundle. If dsh reports that a restart is required, finish existing work before restarting.
+In dsh's **Plugins → Add plugin** dialog, paste this repository URL and install it, then enable **DSH MCP**:
+
+```text
+https://github.com/Ace-rising-sun/dsh-mcp
+```
+
+For offline/manual installation, use the extracted project directory or `dsh-mcp-0.2.1.tgz` from [Releases](https://github.com/Ace-rising-sun/dsh-mcp/releases). When upgrading an existing third-party plugin, dsh requires uninstalling the old version first. If dsh reports that a restart is required, finish existing work before restarting.
 
 For a Web profile, the official CLI is also available:
 
 ```sh
-dsh plugin --profile web add /path/to/codex-dsh-0.2.0.tgz
+dsh plugin --profile web add https://github.com/Ace-rising-sun/dsh-mcp
 ```
 
 The desktop-owned profile is managed through the desktop plugin manager; do not edit the signed app or run a replacement desktop Host.
 
 ### 2. Connect Codex
 
-From the extracted project:
+Codex setup is separate from dsh's plugin installation. Download and extract the source archive from [Releases](https://github.com/Ace-rising-sun/dsh-mcp/releases), then run from that directory:
 
 ```sh
 node install.mjs

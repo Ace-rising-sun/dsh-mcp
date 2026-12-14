@@ -38,5 +38,5 @@ export async function apply(ctx, config = {}) {
   ctx.effect(() => async () => {
     try { await server.close(); } finally { await unpublish(); }
   });
-  ctx.logger.info(`codex-dsh ${VERSION}: instance ${options.instance} ready (${options.allowWrites ? 'read/write' : 'read-only'}).`);
+  ctx.logger.info(`DSH MCP ${VERSION}: instance ${options.instance} ready (${options.allowWrites ? 'read/write' : 'read-only'}).`);
 }

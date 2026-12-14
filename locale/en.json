@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "DSH MCP",
+    "description": "MCP server for DeepSeek Harness sessions and scheduled tasks. Connect Codex and other MCP clients."
+  }
+}

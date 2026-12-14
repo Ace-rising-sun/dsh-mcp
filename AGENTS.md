@@ -1,4 +1,4 @@
-# codex-dsh
+# DSH MCP
 
 - Keep the product independent of messaging bridges, personal projects and company workspaces.
 - `src/` is authoritative. Run `npm run build` after changes; commit matching `dist/` and generated third-party notices.

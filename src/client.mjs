@@ -21,7 +21,7 @@ export function connector(options) {
         return client;
       } catch {
         await client.close().catch(() => {});
-        throw new Error('Cannot connect to dsh. Check that its codex-dsh plugin is enabled and the instance matches.');
+        throw new Error('Cannot connect to dsh. Check that its DSH MCP plugin is enabled and the instance matches.');
       }
     })();
     try { return await connecting; } finally { connecting = undefined; }

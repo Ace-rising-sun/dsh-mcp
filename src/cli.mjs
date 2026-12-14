@@ -13,7 +13,7 @@ export async function main(argv = process.argv.slice(2)) {
   } });
   if (values.version) { console.log(VERSION); return; }
   if (values.help) {
-    console.log('codex-dsh [serve|status] [--home <DSH_HOME>] [--instance <name>]\nserve: MCP stdio adapter (default). status: check the live dsh connection without printing credentials.'); return;
+    console.log('dsh-mcp [serve|status] [--home <DSH_HOME>] [--instance <name>]\nserve: MCP stdio adapter (default). status: check the live dsh connection without printing credentials.'); return;
   }
   const command = positionals[0] ?? 'serve';
   if (positionals.length > 1 || !['serve', 'status'].includes(command)) throw new Error('Unknown command. Use --help.');
